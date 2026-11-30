@@ -1,4 +1,6 @@
 #include <mod/amlmod.h>
+#include <mod/logger.h>
+#include <mod/config.h>
 #include <stdint.h>
 
 MYMODCFG(local.npcvoicefix, NPCVoiceFix, 1.0, user)
@@ -29,7 +31,7 @@ extern "C" void OnModLoad()
     if(!hGTASA) return;
 
     SpeechInit = (SpeechInit_t)aml->GetSym(hGTASA, "_ZN23CAEPedSpeechAudioEntity10InitialiseEP7CEntity");
-    void* pc   = aml->GetSym(hGTASA, "_ZN10CPlayerPed14ProcessControlEv");
+    void* pc   = (void*)aml->GetSym(hGTASA, "_ZN10CPlayerPed14ProcessControlEv");
     if(!SpeechInit || !pc) return;
 
     HOOKSYM(PlayerPed_ProcessControl, hGTASA, "_ZN10CPlayerPed14ProcessControlEv");
